@@ -54,7 +54,7 @@ Open <http://localhost:3000>. No environment variables are needed.
 
 | Route                                 | Content                                                                                                |
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| `/`                                   | Hero with availability search, featured rooms, experiences, dining, spa, offers, gallery, reviews, map |
+| `/`                                   | Hero with availability search, rooms compared, experiences, dining, spa, offers, gallery, reviews, map |
 | `/accommodation`                      | Six rooms with filters for guests, type, price, pool and view, and sorting                             |
 | `/accommodation/[slug]`               | Photographs, facts, amenities, stay notes, live price calculator                                       |
 | `/experiences`, `/experiences/[slug]` | Twelve experiences in six groups, each with a request form                                             |
@@ -169,8 +169,8 @@ Each room is one entry in `src/data/accommodations.ts`:
   amenities: ["breakfast", "garden", "bathtub"],
   highlights: ["Walled courtyard garden"],
   images: [images.gardenSuiteBedroom, images.gardenSuiteBath],  // first one is the cover
+  views: { inside: images.gardenSuiteBedroom, outside: images.gardenSuiteVeranda },  // homepage list
   units: 12,                       // how many the resort has
-  featured: true,                  // shown on the homepage
 }
 ```
 

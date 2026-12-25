@@ -95,9 +95,10 @@ export type Room = {
   amenities: AmenityKey[];
   highlights: string[];
   images: Photo[];
+  /** Both sides of the open wall, for the list on the homepage. */
+  views: { inside: Photo; outside: Photo };
   /** How many of this category the resort has. Used by the availability demo. */
   units: number;
-  featured: boolean;
 };
 
 export type ExperienceCategory = "Wellness and spa" | "Ocean" | "Culture" | "Nature" | "Private dining" | "Romance";

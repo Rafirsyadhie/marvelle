@@ -53,8 +53,8 @@ export const rooms: Room[] = [
     ],
     highlights: ["Walled courtyard garden", "Veranda with table for two", "Freestanding tub"],
     images: [images.gardenSuiteBedroom, images.gardenSuiteBath, images.gardenSuiteVeranda, images.jungle],
+    views: { inside: images.gardenSuiteBedroom, outside: images.gardenSuiteVeranda },
     units: 12,
-    featured: true,
   },
   {
     slug: "ocean-view-suite",
@@ -87,8 +87,8 @@ export const rooms: Room[] = [
     ],
     highlights: ["Sea view from the bed", "Private timber deck", "Tub beside the window"],
     images: [images.oceanSuiteDoors, images.oceanSuiteBed, images.oceanSuiteDeck, images.oceanSuiteBath],
+    views: { inside: images.oceanSuiteBed, outside: images.oceanSuiteDeck },
     units: 10,
-    featured: true,
   },
   {
     slug: "private-pool-villa",
@@ -122,8 +122,8 @@ export const rooms: Room[] = [
     ],
     highlights: ["Ten-metre stone pool", "Open-sided lounge", "Breakfast by the water"],
     images: [images.poolVillaGarden, images.poolVillaLounge, images.poolVillaBed, images.poolVillaAbove],
+    views: { inside: images.poolVillaLounge, outside: images.poolVillaGarden },
     units: 8,
-    featured: true,
   },
   {
     slug: "presidential-residence",
@@ -160,8 +160,8 @@ export const rooms: Room[] = [
     ],
     highlights: ["Twenty-metre pool above the sea", "Butler for the whole stay", "Private kitchen and dining room"],
     images: [images.residencePool, images.residenceSuite, images.residenceLiving, images.residenceBath],
+    views: { inside: images.residenceSuite, outside: images.residencePool },
     units: 1,
-    featured: true,
   },
   {
     slug: "canopy-room",
@@ -184,8 +184,8 @@ export const rooms: Room[] = [
     amenities: ["breakfast", "airConditioning", "wifi", "minibar", "coffee", "workspace"],
     highlights: ["Corner of folding doors", "Closest to the main pool", "Adjoining pairs for families"],
     images: [images.canopyRoomLight, images.canopyRoomDark, images.linenDetail, images.umbrellaTerrace],
+    views: { inside: images.canopyRoomDark, outside: images.canopyRoomLight },
     units: 10,
-    featured: false,
   },
   {
     slug: "courtyard-family-villa",
@@ -220,8 +220,8 @@ export const rooms: Room[] = [
     ],
     highlights: ["Pool visible from every living space", "Dining table for six", "Children's room with twin beds"],
     images: [images.courtyardVilla, images.courtyardVillaBed, images.courtyardVillaLiving, images.courtyardVillaDining],
+    views: { inside: images.courtyardVillaLiving, outside: images.courtyardVilla },
     units: 4,
-    featured: false,
   },
 ];
 
