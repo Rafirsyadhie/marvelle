@@ -79,7 +79,10 @@ export function StaySearch({
       setPanel(null);
       return;
     }
-    update({ checkIn: iso, checkOut: draft.checkOut && draft.checkOut > iso && panel === "checkIn" ? draft.checkOut : null });
+    update({
+      checkIn: iso,
+      checkOut: draft.checkOut && draft.checkOut > iso && panel === "checkIn" ? draft.checkOut : null,
+    });
     setPanel("checkOut");
   };
 
@@ -140,8 +143,20 @@ export function StaySearch({
         )}
       >
         <div className={cn("relative grid grid-cols-2 divide-x divide-line", isBar && "md:col-span-2")}>
-          {trigger("checkIn", "Check-in", draft.checkIn ? formatDay(draft.checkIn) : "Add date", !draft.checkIn, Boolean(errors.dates))}
-          {trigger("checkOut", "Check-out", draft.checkOut ? formatDay(draft.checkOut) : "Add date", !draft.checkOut, Boolean(errors.dates))}
+          {trigger(
+            "checkIn",
+            "Check-in",
+            draft.checkIn ? formatDay(draft.checkIn) : "Add date",
+            !draft.checkIn,
+            Boolean(errors.dates),
+          )}
+          {trigger(
+            "checkOut",
+            "Check-out",
+            draft.checkOut ? formatDay(draft.checkOut) : "Add date",
+            !draft.checkOut,
+            Boolean(errors.dates),
+          )}
           {today && (
             <FieldPopover
               open={panel === "checkIn" || panel === "checkOut"}
@@ -184,11 +199,36 @@ export function StaySearch({
 
         <div className="relative">
           {trigger("guests", "Guests and rooms", guestSummary, false, Boolean(errors.guests ?? errors.rooms))}
-          <FieldPopover open={panel === "guests"} onClose={closePanel} title="Guests and rooms" align={isBar ? "right" : "left"}>
+          <FieldPopover
+            open={panel === "guests"}
+            onClose={closePanel}
+            title="Guests and rooms"
+            align={isBar ? "right" : "left"}
+          >
             <div className="grid gap-5 md:w-72">
-              <Stepper label="Adults" min={1} max={maxAdults} value={draft.adults} onChange={(adults) => update({ adults, rooms: Math.min(draft.rooms, adults) })} />
-              <Stepper label="Children" hint="Aged 0 to 12" min={0} max={maxChildren} value={draft.children} onChange={(children) => update({ children })} />
-              <Stepper label="Rooms" hint="One adult per room" min={1} max={Math.min(maxRooms, draft.adults)} value={draft.rooms} onChange={(rooms) => update({ rooms })} />
+              <Stepper
+                label="Adults"
+                min={1}
+                max={maxAdults}
+                value={draft.adults}
+                onChange={(adults) => update({ adults, rooms: Math.min(draft.rooms, adults) })}
+              />
+              <Stepper
+                label="Children"
+                hint="Aged 0 to 12"
+                min={0}
+                max={maxChildren}
+                value={draft.children}
+                onChange={(children) => update({ children })}
+              />
+              <Stepper
+                label="Rooms"
+                hint="One adult per room"
+                min={1}
+                max={Math.min(maxRooms, draft.adults)}
+                value={draft.rooms}
+                onChange={(rooms) => update({ rooms })}
+              />
               <Button variant="outline" size="sm" onClick={closePanel}>
                 Done
               </Button>

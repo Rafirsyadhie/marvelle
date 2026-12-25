@@ -312,6 +312,19 @@
   animation-delay: var(--delay, 0ms);
 }
 
+/* The leaves of the emblem open from the upright one outwards. */
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.7);
+  }
+}
+
+@utility animate-unfold {
+  animation: unfold 1100ms var(--ease-out-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+
 @keyframes scroll-cue {
   0% {
     transform: scaleY(0);

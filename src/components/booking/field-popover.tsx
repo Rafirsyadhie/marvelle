@@ -30,7 +30,8 @@ export function FieldPopover({ open, onClose, title, align = "left", children }:
     if (!open || !isWide) return;
     const node = panel.current;
     node?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    if (!node?.contains(document.activeElement)) node?.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
+    if (!node?.contains(document.activeElement))
+      node?.querySelector<HTMLElement>("button:not(:disabled)")?.focus({ preventScroll: true });
 
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Element;

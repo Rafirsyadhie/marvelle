@@ -14,7 +14,8 @@ export function unitsAvailable(room: Pick<Room, "slug" | "units">, checkIn: stri
 
 export type RoomAvailability =
   | { status: "available"; unitsLeft: number }
-  | { status: "too-small"; reason: string }
+  /** `roomsNeeded` is set when booking more of the same room would solve it. */
+  | { status: "too-small"; reason: string; roomsNeeded?: number }
   | { status: "sold-out"; reason: string };
 
 /** Decides whether a room category can take a search, and explains it when it cannot. */
@@ -22,13 +23,10 @@ export function checkRoom(room: Room, search: StaySearch): RoomAvailability {
   const guests = search.adults + search.children;
   if (guests > room.maxGuests * search.rooms || search.adults > room.maxAdults * search.rooms) {
     const needed = Math.max(Math.ceil(guests / room.maxGuests), Math.ceil(search.adults / room.maxAdults));
-    return {
-      status: "too-small",
-      reason:
-        needed <= Math.min(room.units, site.booking.maxRooms)
-          ? `Your party needs ${needed} of these. Change the number of rooms to choose it.`
-          : `Sleeps ${room.maxGuests} per room, which is too small for your party.`,
-    };
+    const possible = needed <= Math.min(room.units, site.booking.maxRooms);
+    return possible
+      ? { status: "too-small", reason: `Your party needs ${needed} of these.`, roomsNeeded: needed }
+      : { status: "too-small", reason: `Sleeps ${room.maxGuests} per room, which is too small for your party.` };
   }
   const unitsLeft = unitsAvailable(room, search.checkIn, search.checkOut);
   if (unitsLeft < search.rooms) {

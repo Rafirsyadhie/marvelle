@@ -84,8 +84,7 @@ export function Calendar({ checkIn, checkOut, selecting, minDate, maxDate, month
     setCursor(clamp(toIso(month), minDate, maxDate));
   };
 
-  const rangeEnd =
-    checkOut ?? (selecting === "checkOut" && checkIn && hovered && hovered > checkIn ? hovered : null);
+  const rangeEnd = checkOut ?? (selecting === "checkOut" && checkIn && hovered && hovered > checkIn ? hovered : null);
   const canGoBack = toIso(firstMonth) > minDate;
   const canGoForward = toIso(addMonths(firstMonth, months)) <= maxDate;
 
@@ -130,7 +129,12 @@ export function Calendar({ checkIn, checkOut, selecting, minDate, maxDate, month
                 <thead>
                   <tr>
                     {days.slice(0, 7).map((day) => (
-                      <th key={day.getDay()} scope="col" abbr={format(day, "EEEE")} className="h-9 w-11 text-xs font-medium text-taupe-text">
+                      <th
+                        key={day.getDay()}
+                        scope="col"
+                        abbr={format(day, "EEEE")}
+                        className="h-9 w-11 text-xs font-medium text-taupe-text"
+                      >
                         {format(day, "EEEEEE")}
                       </th>
                     ))}
@@ -171,9 +175,7 @@ export function Calendar({ checkIn, checkOut, selecting, minDate, maxDate, month
                               onFocus={() => setHovered(iso)}
                               className={cn(
                                 "grid size-11 place-items-center rounded-full text-[0.9375rem] tabular-nums transition-colors duration-150",
-                                isStart || isEnd
-                                  ? "bg-forest text-ivory"
-                                  : "enabled:hover:bg-sand",
+                                isStart || isEnd ? "bg-forest text-ivory" : "enabled:hover:bg-sand",
                                 disabled && "text-taupe line-through decoration-1",
                               )}
                             >

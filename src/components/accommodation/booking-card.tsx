@@ -6,17 +6,21 @@ import { PriceLines } from "@/components/booking/price-lines";
 import { StaySearch } from "@/components/booking/stay-search";
 import { useToday } from "@/hooks/use-today";
 import { checkRoom, isValidSearch } from "@/lib/booking";
+import { useBooking } from "@/lib/booking-store";
 import { calculatePrice } from "@/lib/pricing";
 import { formatPrice } from "@/lib/utils";
 
-/** Dates, guests and the running total for one room. */
+/** Dates, guests and the running total for one room. Starts from the dates already searched, if there are any. */
 export function BookingCard({ room }: { room: Room }) {
+  const booking = useBooking();
+  return <BookingForm key={booking ? "ready" : "static"} room={room} saved={booking?.search ?? null} />;
+}
+
+function BookingForm({ room, saved }: { room: Room; saved: StaySearchValue | null }) {
   const today = useToday();
-  const [draft, setDraft] = useState<Partial<StaySearchValue>>({
-    adults: Math.min(2, room.maxAdults),
-    children: 0,
-    rooms: 1,
-  });
+  const [draft, setDraft] = useState<Partial<StaySearchValue>>(() =>
+    saved && today && isValidSearch(saved, today) ? saved : { adults: 2, children: 0, rooms: 1 },
+  );
   const search = today && isValidSearch(draft, today) ? draft : null;
   const availability = search && checkRoom(room, search);
   const isOpen = availability?.status === "available";

@@ -20,36 +20,38 @@ export function PriceLines({
   const rooms = price.rooms > 1 ? ` x ${plural(price.rooms, "room")}` : "";
 
   return (
-    <dl className={cn("grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 text-[0.9375rem] tabular-nums", className)}>
+    <dl className={cn("grid grid-cols-[1fr_auto] gap-y-2 text-[0.9375rem] tabular-nums", className)}>
       <dt>
         {formatAmount(price.nightlyRate)} x {plural(price.nights, "night")}
         {rooms}
       </dt>
-      <dd className="text-right">{formatAmount(price.roomTotal)}</dd>
+      <dd className="pl-6 text-right">{formatAmount(price.roomTotal)}</dd>
       {price.discount > 0 && (
         <>
           <dt>{offer?.name ?? "Offer"}</dt>
-          <dd className="text-right">-{formatAmount(price.discount)}</dd>
+          <dd className="pl-6 text-right">-{formatAmount(price.discount)}</dd>
         </>
       )}
       {price.supplement > 0 && (
         <>
           <dt>{offer ? `${offer.name} inclusions` : "Package inclusions"}</dt>
-          <dd className="text-right">{formatAmount(price.supplement)}</dd>
+          <dd className="pl-6 text-right">{formatAmount(price.supplement)}</dd>
         </>
       )}
       {hasOffer && (
         <>
           <dt>Subtotal</dt>
-          <dd className="text-right">{formatAmount(price.subtotal)}</dd>
+          <dd className="pl-6 text-right">{formatAmount(price.subtotal)}</dd>
         </>
       )}
       <dt>Service ({percent(serviceRate)})</dt>
-      <dd className="text-right">{formatAmount(price.service)}</dd>
+      <dd className="pl-6 text-right">{formatAmount(price.service)}</dd>
       <dt>Government tax ({percent(taxRate)})</dt>
-      <dd className="text-right">{formatAmount(price.tax)}</dd>
+      <dd className="pl-6 text-right">{formatAmount(price.tax)}</dd>
       <dt className="mt-2 border-t border-line pt-3 font-semibold">Total</dt>
-      <dd className="mt-2 border-t border-line pt-3 text-right text-lg font-semibold">{formatAmount(price.total)}</dd>
+      <dd className="mt-2 border-t border-line pt-3 pl-6 text-right text-lg font-semibold">
+        {formatAmount(price.total)}
+      </dd>
     </dl>
   );
 }

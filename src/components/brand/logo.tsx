@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
@@ -8,17 +9,25 @@ const LEAVES = [-76, -57, -38, -19, 0, 19, 38, 57, 76];
 
 /**
  * The emblem: a traveller's palm. Its leaf is the acute accent of the É in the
- * wordmark, repeated in a fan.
+ * wordmark, repeated in a fan. With `unfold`, the leaves open one after another.
  */
-export function Emblem({ className }: { className?: string }) {
+export function Emblem({ className, unfold = false }: { className?: string; unfold?: boolean }) {
   return (
     <svg viewBox="0 0 100 62" className={className} fill="currentColor" aria-hidden="true" focusable="false">
       {LEAVES.map((angle) => (
-        <path
+        <g
           key={angle}
-          d="M50 45C46.6 33 47.2 14 50 2c2.8 12 3.4 31 0 43Z"
-          transform={`rotate(${angle} 50 56)`}
-        />
+          className={unfold ? "animate-unfold" : undefined}
+          style={
+            {
+              transformOrigin: "50px 56px",
+              transform: `rotate(${angle}deg)`,
+              "--delay": `${Math.abs(angle) * 9}ms`,
+            } as CSSProperties
+          }
+        >
+          <path d="M50 45C46.6 33 47.2 14 50 2c2.8 12 3.4 31 0 43Z" />
+        </g>
       ))}
       <path d="M49.2 48h1.6l.7 14h-3Z" />
     </svg>
