@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Menu } from "lucide-react";
 import { bookingCta, mainNav, opensOnPhotograph } from "@/config/navigation";
 import { site } from "@/config/site";
@@ -11,6 +11,7 @@ import { Logo } from "@/components/brand/logo";
 import { MobileMenu } from "@/components/navigation/mobile-menu";
 import { NavPanel } from "@/components/navigation/nav-panel";
 import { ButtonLink } from "@/components/ui/button";
+import { useScrolledPast } from "@/hooks/use-scrolled-past";
 import { cn } from "@/lib/utils";
 
 /** Marks the section a page belongs to, including its detail pages. */
@@ -20,13 +21,10 @@ function isCurrent(pathname: string, href: string): boolean {
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useScrolledPast(48);
   const [openPanel, setOpenPanel] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
-
-  useMotionValueEvent(scrollY, "change", (value) => setScrolled(value > 48));
 
   // Close everything when the page changes, during render rather than in an effect.
   const [lastPath, setLastPath] = useState(pathname);

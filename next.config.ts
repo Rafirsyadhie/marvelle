@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     unoptimized: isStaticExport,
     formats: ["image/avif", "image/webp"],
     qualities: [70, 80],
-    deviceSizes: [390, 640, 828, 1080, 1440, 1920, 2400],
+    deviceSizes: [390, 640, 828, 1080, 1200, 1440, 1920, 2400],
     imageSizes: [96, 192, 320],
   },
   turbopack: { root: path.resolve(".") },

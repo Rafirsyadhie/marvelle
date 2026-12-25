@@ -10,7 +10,7 @@ export function WellnessPreview() {
   const selection = treatmentIds.flatMap((id) => treatments.find((treatment) => treatment.id === id) ?? []);
 
   return (
-    <section aria-labelledby="wellness-title" className="on-dark relative overflow-hidden bg-charcoal text-ivory">
+    <section aria-labelledby="wellness-title" className="on-dark relative overflow-clip bg-charcoal text-ivory">
       <Parallax className="aspect-[4/3] md:absolute! md:inset-0 md:aspect-auto" strength={5}>
         <Photo photo={image} sizes="100vw" />
       </Parallax>

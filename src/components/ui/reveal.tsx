@@ -1,13 +1,23 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { animate, inView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Not quite 100%: browsers do not lazy-load a picture that is clipped away completely. */
 const COVERED = "inset(99.7% 0% 0% 0%)";
+
+const effects = {
+  rise: {
+    from: { opacity: "0", transform: "translateY(26px)" },
+    to: { opacity: "1", transform: "translateY(0)" },
+    timing: { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+  },
+  wipe: {
+    from: { clipPath: COVERED },
+    to: { clipPath: "inset(0% 0% 0% 0%)" },
+    timing: { duration: 800, easing: "cubic-bezier(0.76, 0, 0.24, 1)" },
+  },
+};
 
 type RevealProps = {
   children: ReactNode;
@@ -16,7 +26,7 @@ type RevealProps = {
   /** Lays out the children, for example as a grid. */
   contentClassName?: string;
   /** "rise" for text, "wipe" uncovers a photograph from the bottom edge. */
-  effect?: "rise" | "wipe";
+  effect?: keyof typeof effects;
   /** Seconds. */
   delay?: number;
 };
@@ -30,48 +40,48 @@ type RevealProps = {
 export function Reveal({ children, className, contentClassName, effect = "rise", delay = 0 }: RevealProps) {
   const frame = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const outer = frame.current;
     const inner = content.current;
-    if (!outer || !inner || reducedMotion) return;
-    if (outer.getBoundingClientRect().top < window.innerHeight * 0.95) return;
+    if (!outer || !inner || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (effect === "wipe") inner.style.clipPath = COVERED;
-    else {
-      inner.style.opacity = "0";
-      inner.style.transform = "translateY(26px)";
-    }
+    const { from, to, timing } = effects[effect];
+    let hidden = false;
+    let animation: Animation | undefined;
 
-    let controls: ReturnType<typeof animate> | undefined;
-    const stop = inView(
-      outer,
-      () => {
-        controls =
-          effect === "wipe"
-            ? animate(
-                inner,
-                { clipPath: [COVERED, "inset(0% 0% 0% 0%)"] },
-                { duration: 1.25, ease: [0.76, 0, 0.24, 1], delay },
-              )
-            : animate(
-                inner,
-                { opacity: [0, 1], transform: ["translateY(26px)", "translateY(0px)"] },
-                { duration: 0.95, ease: EASE, delay },
-              );
+    const show = () => {
+      for (const property of Object.keys(from))
+        inner.style.removeProperty(property === "clipPath" ? "clip-path" : property);
+      hidden = false;
+    };
+
+    // The observer reports the position, so nothing has to be measured while the page hydrates.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (!hidden) {
+          if (entry.boundingClientRect.top < window.innerHeight) observer.disconnect();
+          else {
+            Object.assign(inner.style, from);
+            hidden = true;
+          }
+        } else if (entry.isIntersecting) {
+          observer.disconnect();
+          animation = inner.animate([from, to], { ...timing, delay: delay * 1000, fill: "backwards" });
+          show();
+        }
       },
-      { margin: "0px 0px -12% 0px" },
+      { rootMargin: "0px 0px -12% 0px" },
     );
+    observer.observe(outer);
 
     return () => {
-      stop();
-      controls?.stop();
-      inner.style.clipPath = "";
-      inner.style.opacity = "";
-      inner.style.transform = "";
+      observer.disconnect();
+      animation?.cancel();
+      show();
     };
-  }, [delay, effect, reducedMotion]);
+  }, [delay, effect]);
 
   return (
     <div ref={frame} className={className}>

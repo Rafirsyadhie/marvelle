@@ -314,6 +314,44 @@
   animation-delay: var(--delay, 0ms);
 }
 
+/*
+ * Scroll-linked movement. The browser runs it without JavaScript, off the main
+ * thread. Without support, or with reduced motion, the pictures stay still.
+ */
+@keyframes photo-drift {
+  from {
+    transform: translateY(calc(-1 * var(--travel)));
+  }
+  to {
+    transform: translateY(var(--travel));
+  }
+}
+
+@keyframes hero-recede {
+  to {
+    transform: translateY(16%);
+  }
+}
+
+@utility photo-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@utility hero-recede {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: hero-recede linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
 /* A new photograph uncovers the last one from the top edge. */
 @keyframes wipe-down {
   from {
