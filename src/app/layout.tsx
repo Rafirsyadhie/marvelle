@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import type { CSSProperties, ReactNode } from "react";
 import { bodyFont, displayFont } from "@/config/fonts";
 import { site } from "@/config/site";
+import { SiteHeader } from "@/components/navigation/site-header";
+import { BackToTop } from "@/components/layout/back-to-top";
+import { SiteFooter } from "@/components/footer/site-footer";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -41,7 +44,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${displayFont.variable} ${bodyFont.variable}`}
       style={brandColors}
     >
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="fixed top-3 left-3 z-50 -translate-y-20 rounded-control bg-forest px-5 py-3 font-medium text-ivory focus-visible:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <SiteFooter />
+        <BackToTop />
+      </body>
     </html>
   );
 }
