@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { site } from "@/config/site";
@@ -20,21 +20,14 @@ type InquiryFormProps = {
   choiceLabel: string;
   /** With a single choice the field is left out. */
   choices: string[];
-  defaultChoice?: string;
+  /** A choice made elsewhere on the page. A new object applies it again. */
+  picked?: { choice: string };
   times?: string[];
   submitLabel: string;
 };
 
 /** Request form shared by the restaurant, the spa and the experiences. */
-export function InquiryForm({
-  form,
-  subject,
-  choiceLabel,
-  choices,
-  defaultChoice,
-  times,
-  submitLabel,
-}: InquiryFormProps) {
+export function InquiryForm({ form, subject, choiceLabel, choices, picked, times, submitLabel }: InquiryFormProps) {
   const today = useToday();
   const formId = useId();
   const {
@@ -42,6 +35,7 @@ export function InquiryForm({
     handleSubmit,
     reset,
     getValues,
+    setValue,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<InquiryValues>({
     resolver: zodResolver(inquirySchema),
@@ -49,13 +43,17 @@ export function InquiryForm({
     defaultValues: {
       name: "",
       email: "",
-      choice: defaultChoice ?? (choices.length === 1 ? choices[0] : ""),
+      choice: choices.length === 1 ? choices[0]! : "",
       date: "",
       time: "",
       guests: 2,
       notes: "",
     },
   });
+
+  useEffect(() => {
+    if (picked) setValue("choice", picked.choice, { shouldValidate: true });
+  }, [picked, setValue]);
 
   const id = (name: keyof InquiryValues) => `${formId}-${name}`;
   const field = (name: keyof InquiryValues) => fieldProps(id(name), errors[name]?.message);

@@ -8,6 +8,9 @@ export const spa = {
     "Six treatment pavilions stand along the spring at the lowest point of the garden, where the air is coolest. Each has a stone bath, a day bed and one wall of nothing but leaves.",
   hours: "Daily, 9:00 to 21:00",
   lastBooking: "Last treatment begins at 19:30",
+  /** Choices in the treatment request form. */
+  requestTimes: ["9:00", "10:30", "12:00", "13:30", "15:00", "16:30", "18:00", "19:30"],
+  images: { hero: images.waterCourt, house: images.spaRest, bath: images.amberBottle },
 };
 
 export const treatmentCategories: { name: TreatmentCategory; note: string }[] = [
@@ -73,7 +76,12 @@ export const treatments: Treatment[] = [
     name: "Spring and Flower Ritual",
     category: "Ritual",
     summary: "Massage, rice and spice scrub, then a stone bath covered in frangipani picked that morning.",
-    includes: ["60-minute Balinese massage", "Boreh rice and spice scrub", "Outdoor flower bath", "Fruit and herbal tonic"],
+    includes: [
+      "60-minute Balinese massage",
+      "Boreh rice and spice scrub",
+      "Outdoor flower bath",
+      "Fruit and herbal tonic",
+    ],
     options: [{ minutes: 150, price: 185 }],
     image: images.flowerRitual,
   },
