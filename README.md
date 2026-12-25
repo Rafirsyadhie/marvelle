@@ -265,7 +265,7 @@ scripts/        Static build, photo download
 ## Before you go live
 
 - Replace the name, logo, icons, `og.jpg`, contact details and social links. The phone number and the `.example` email address do not work.
-- Replace the reviews in `testimonials.ts` and the people in `about.ts` and `dining.ts`. They are invented. Publish only reviews you can prove.
+- Replace the reviews in `testimonials.ts` and the people in `about.ts` and `dining.ts`. They are invented. Publish only reviews you can prove. The note that labels the reviews as samples is in `src/components/home/testimonials.tsx`. Remove it only when the reviews are real.
 - Check every price, tax rate, offer and term.
 - Set `isDemo` to `false` in `site.ts`. This removes the notes that call the resort fictional and adds Hotel data for search engines. The notices in the booking flow and the forms stay until you connect them.
 - Add the legal pages your country requires, such as an imprint and a privacy policy. The template sets no cookies and has no tracking.
