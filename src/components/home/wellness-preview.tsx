@@ -15,7 +15,10 @@ export function WellnessPreview() {
         <Photo photo={image} sizes="100vw" />
       </Parallax>
       {/* The left of the photograph is already dark. This keeps it so at every crop. */}
-      <div aria-hidden className="absolute inset-0 hidden bg-linear-to-r from-charcoal/95 via-charcoal/70 to-transparent md:block" />
+      <div
+        aria-hidden
+        className="absolute inset-0 hidden bg-linear-to-r from-charcoal/95 via-charcoal/70 to-transparent md:block"
+      />
       <div className="shell relative flex items-center py-16 md:min-h-[min(100svh,56rem)] md:py-24">
         <Reveal className="max-w-xl">
           <h2 id="wellness-title" className="display-section">
@@ -26,7 +29,9 @@ export function WellnessPreview() {
             {selection.map((treatment) => (
               <li key={treatment.id} className="grid grid-cols-[1fr_auto] gap-x-8 border-b border-line-light py-5">
                 <h3 className="display-small">{treatment.name}</h3>
-                <p className="text-sm leading-7">{treatment.options.map((option) => option.minutes).join(" or ")} minutes</p>
+                <p className="text-sm leading-7">
+                  {treatment.options.map((option) => option.minutes).join(" or ")} minutes
+                </p>
                 <p className="mt-1 max-w-[44ch] text-[0.9375rem] text-ivory/85">{treatment.summary}</p>
               </li>
             ))}

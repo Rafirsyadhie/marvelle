@@ -19,6 +19,11 @@ export const restaurant = {
     { label: "Bar", value: "11:00 to midnight" },
   ],
   dressCode: "Come as you are for breakfast and lunch. Shoes and covered shoulders after six.",
+  /** Choices in the table request form. */
+  request: {
+    places: ["In the barn", "On the terrace", "At the kitchen counter"],
+    times: ["7:30", "9:00", "12:30", "13:30", "18:30", "19:30", "20:30", "21:30"],
+  },
   images: {
     hero: images.eveningRoom,
     room: images.conservatory,

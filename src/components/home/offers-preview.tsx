@@ -69,7 +69,11 @@ export function OffersPreview() {
               <Reveal key={offer.slug}>
                 <article className="group relative grid gap-x-6 gap-y-5 lg:grid-cols-[1fr_1.1fr] lg:items-center">
                   <div className="relative aspect-[4/3] overflow-hidden bg-sand lg:aspect-[4/5]">
-                    <Photo photo={offer.image} sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw" className="photo-zoom" />
+                    <Photo
+                      photo={offer.image}
+                      sizes="(min-width: 1024px) 20vw, (min-width: 640px) 45vw, 100vw"
+                      className="photo-zoom"
+                    />
                   </div>
                   <div>
                     <h3 className="display-card">

@@ -57,10 +57,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
-    <select
-      className={cn(controlStyle, "select-chevron min-h-13 appearance-none pr-10", className)}
-      {...props}
-    >
+    <select className={cn(controlStyle, "select-chevron min-h-13 appearance-none pr-10", className)} {...props}>
       {children}
     </select>
   );

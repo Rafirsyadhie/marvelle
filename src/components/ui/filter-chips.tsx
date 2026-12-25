@@ -25,7 +25,11 @@ export function FilterChips<Option extends string>({
 }: FilterChipsProps<Option>) {
   const id = useId();
   return (
-    <div role="group" aria-label={label} className={cn("-mx-[clamp(1.25rem,4.4vw,4.5rem)] border-b border-line", className)}>
+    <div
+      role="group"
+      aria-label={label}
+      className={cn("-mx-[clamp(1.25rem,4.4vw,4.5rem)] border-b border-line", className)}
+    >
       <div className="no-scrollbar flex gap-x-7 overflow-x-auto px-[clamp(1.25rem,4.4vw,4.5rem)] md:gap-x-9">
         {options.map((option) => (
           <button

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { site } from "@/config/site";
+import { todayIso } from "@/lib/dates";
 
 const name = (label: string) =>
   z.string().trim().min(1, `Enter your ${label}.`).max(80, "Please shorten this to 80 characters.");
@@ -47,7 +49,10 @@ export const inquirySchema = z.object({
   name: name("name"),
   email,
   choice: z.string().min(1, "Choose an option."),
-  date: z.string().min(1, "Choose a date."),
+  date: z
+    .string()
+    .min(1, "Choose a date.")
+    .refine((value) => value >= todayIso(site.location.timezone), "Choose a date from today onwards."),
   time: z.string(),
   guests: z
     .number({ error: "Enter the number of guests." })

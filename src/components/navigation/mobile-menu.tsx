@@ -25,7 +25,12 @@ export function MobileMenu({ open, onClose, pathname }: { open: boolean; onClose
           <Link href="/" onClick={onClose} className="-m-2 p-2" aria-label={`${site.name}, home`}>
             <Logo tone="light" className="h-6 w-auto" />
           </Link>
-          <button type="button" onClick={onClose} aria-label="Close menu" className="-mr-2.5 grid size-11 place-items-center">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="-mr-2.5 grid size-11 place-items-center"
+          >
             <X aria-hidden className="size-6" strokeWidth={1.5} />
           </button>
         </div>

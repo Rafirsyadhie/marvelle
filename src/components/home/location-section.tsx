@@ -16,7 +16,12 @@ export function LocationSection() {
             {site.isDemo && " The resort is fictional, so its pin and the driving times are approximate."}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href={site.location.directionsUrl} target="_blank" rel="noreferrer" className={buttonClass({ size: "sm" })}>
+            <a
+              href={site.location.directionsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={buttonClass({ size: "sm" })}
+            >
               Get directions
               <span className="sr-only"> (opens Google Maps in a new tab)</span>
             </a>

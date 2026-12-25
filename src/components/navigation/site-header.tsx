@@ -49,7 +49,9 @@ export function SiteHeader() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,color,box-shadow] duration-500 ease-out-soft",
-        solid ? "on-light bg-ivory text-charcoal shadow-[0_1px_0_var(--color-line)]" : "on-dark bg-transparent text-ivory",
+        solid
+          ? "on-light bg-ivory text-charcoal shadow-[0_1px_0_var(--color-line)]"
+          : "on-dark bg-transparent text-ivory",
       )}
       onKeyDown={(event) => {
         if (event.key === "Escape" && openPanel) {
@@ -119,11 +121,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink
-            href={bookingCta.href}
-            size="sm"
-            variant={solid ? "primary" : "light"}
-          >
+          <ButtonLink href={bookingCta.href} size="sm" variant={solid ? "primary" : "light"}>
             <span className="sm:hidden">{bookingCta.shortLabel}</span>
             <span className="max-sm:hidden">{bookingCta.label}</span>
           </ButtonLink>

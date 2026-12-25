@@ -16,7 +16,8 @@ const base =
 const variants: Record<Variant, string> = {
   primary: "bg-forest text-ivory before:bg-charcoal",
   light: "bg-ivory text-forest before:bg-sand",
-  outline: "border border-forest/45 text-forest before:bg-forest [@media(hover:hover)]:hover:text-ivory [@media(hover:hover)]:hover:border-forest",
+  outline:
+    "border border-forest/45 text-forest before:bg-forest [@media(hover:hover)]:hover:text-ivory [@media(hover:hover)]:hover:border-forest",
   "outline-light":
     "border border-ivory/60 text-ivory before:bg-ivory [@media(hover:hover)]:hover:text-forest [@media(hover:hover)]:hover:border-ivory",
 };

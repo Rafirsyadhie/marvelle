@@ -75,7 +75,7 @@ export function Reveal({ children, className, contentClassName, effect = "rise",
 
   return (
     <div ref={frame} className={className}>
-      <div ref={content} data-reveal className={cn(effect === "wipe" && "h-full", contentClassName)}>
+      <div ref={content} data-reveal className={cn(effect === "wipe" && "relative h-full", contentClassName)}>
         {children}
       </div>
     </div>
