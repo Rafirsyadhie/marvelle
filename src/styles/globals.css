@@ -32,7 +32,7 @@
 
   --shadow-panel: 0 24px 60px -24px color-mix(in srgb, var(--brand-charcoal) 38%, transparent);
 
-  --breakpoint-xs: 26rem;
+  --breakpoint-xs: 22rem;
 }
 
 @layer base {
@@ -264,6 +264,20 @@
   animation-delay: var(--delay, 0ms);
 }
 
+/* A new photograph uncovers the last one from the top edge. */
+@keyframes wipe-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@utility animate-wipe-down {
+  animation: wipe-down 900ms var(--ease-in-out-soft) both;
+}
+
 @keyframes soft-in {
   from {
     opacity: 0;
@@ -326,5 +340,56 @@
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
+  }
+}
+
+/* Native <dialog> with an entrance and an exit. Variants set the direction. */
+@layer components {
+  .dialog-motion {
+    --from-x: 0;
+    --from-y: 0;
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y));
+    transition:
+      opacity 260ms ease,
+      transform 420ms var(--ease-out-soft),
+      overlay 420ms allow-discrete,
+      display 420ms allow-discrete;
+  }
+
+  .dialog-motion::backdrop {
+    opacity: 0;
+    transition:
+      opacity 320ms ease,
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  .dialog-motion[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dialog-motion[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog-motion[open] {
+      opacity: 0;
+      transform: translate(var(--from-x), var(--from-y));
+    }
+
+    .dialog-motion[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .dialog-from-bottom {
+    --from-y: 40px;
+  }
+
+  .dialog-from-right {
+    --from-x: 48px;
   }
 }

@@ -21,6 +21,9 @@ export const site: SiteConfig = {
   shortName: "Marvélle",
   descriptor: "Boutique Resort, Bali",
   tagline: "An Artful Escape, Beyond the Ordinary.",
+  /** One sentence for the footer. */
+  summary: "A small resort of teak, stone and water on the south coast of Bali.",
+  /** Search results and link previews. */
   description:
     "A boutique resort on the Bukit Peninsula in south Bali. Suites and private pool villas in teak and stone, a restaurant in a restored rice barn, a garden spa and days planned around the island.",
   url: siteUrl,

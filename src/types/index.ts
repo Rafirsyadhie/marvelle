@@ -15,6 +15,7 @@ export type SiteConfig = {
   shortName: string;
   descriptor: string;
   tagline: string;
+  summary: string;
   description: string;
   url: string;
   isDemo: boolean;

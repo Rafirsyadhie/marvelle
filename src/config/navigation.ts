@@ -54,7 +54,8 @@ export const footerNav = {
     .map((experience) => ({ label: experience.name, href: `/experiences/${experience.slug}` })),
 };
 
-export const bookingCta = { label: "Book Your Stay", href: "/booking" };
+/** The short label is used in the header on phones. */
+export const bookingCta = { label: "Book Your Stay", shortLabel: "Book", href: "/booking" };
 
 /**
  * Pages that open on the ivory background instead of a full-bleed photograph.
