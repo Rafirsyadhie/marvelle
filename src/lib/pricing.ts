@@ -1,6 +1,6 @@
-import type { Offer, Room } from "@/types";
+import type { Offer, Room, StaySearch } from "@/types";
 import { site } from "@/config/site";
-import { eachNight } from "@/lib/dates";
+import { eachNight, isInYearlySpan } from "@/lib/dates";
 
 export type PriceBreakdown = {
   nights: number;
@@ -23,13 +23,20 @@ const fromCents = (cents: number) => cents / 100;
 
 export type OfferCheck = { applies: true } | { applies: false; reason: string };
 
-/** Whether an offer can be used for a room and length of stay, and if not, why. */
-export function checkOffer(offer: Offer, room: Pick<Room, "slug">, nights: number): OfferCheck {
+type Stay = Pick<StaySearch, "checkIn" | "checkOut">;
+
+/** Whether an offer can be used for a room and a stay, and if not, why. */
+export function checkOffer(offer: Offer, room: Pick<Room, "slug">, stay: Stay): OfferCheck {
+  const nights = eachNight(stay.checkIn, stay.checkOut);
   if (offer.roomSlugs.length > 0 && !offer.roomSlugs.includes(room.slug)) {
     return { applies: false, reason: `${offer.name} is not available for this room.` };
   }
-  if (nights < offer.minNights) {
+  if (nights.length < offer.minNights) {
     return { applies: false, reason: `${offer.name} needs at least ${offer.minNights} nights.` };
+  }
+  const { season, closed } = offer;
+  if (nights.some((night) => (season && !isInYearlySpan(night, season)) || (closed && isInYearlySpan(night, closed)))) {
+    return { applies: false, reason: `${offer.name} does not cover these dates. It is valid: ${offer.validity}.` };
   }
   return { applies: true };
 }
@@ -47,7 +54,7 @@ export function calculatePrice(input: {
 }): PriceBreakdown {
   const { room, checkIn, checkOut, rooms, offer } = input;
   const nights = eachNight(checkIn, checkOut).length;
-  const activeOffer = offer && checkOffer(offer, room, nights).applies ? offer : null;
+  const activeOffer = offer && checkOffer(offer, room, input).applies ? offer : null;
 
   const roomTotal = toCents(room.price) * nights * rooms;
   const discount = activeOffer ? Math.round(roomTotal * activeOffer.discountRate) : 0;

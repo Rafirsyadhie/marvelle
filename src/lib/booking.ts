@@ -1,19 +1,13 @@
 import type { Room, StaySearch } from "@/types";
 import { site } from "@/config/site";
-import { availabilityBlocks, type AvailabilityBlock } from "@/data/availability";
-import { addDaysIso, eachNight, isIsoDate, nightsBetween } from "@/lib/dates";
-
-/** True when a night falls inside a yearly block, including blocks that run over New Year. */
-function isInBlock(night: string, block: AvailabilityBlock): boolean {
-  const day = night.slice(5);
-  return block.from <= block.to ? day >= block.from && day <= block.to : day >= block.from || day <= block.to;
-}
+import { availabilityBlocks } from "@/data/availability";
+import { addDaysIso, eachNight, isInYearlySpan, isIsoDate, nightsBetween } from "@/lib/dates";
 
 /** Units of a room category free on every night of the stay. */
 export function unitsAvailable(room: Pick<Room, "slug" | "units">, checkIn: string, checkOut: string): number {
   const blocks = availabilityBlocks.filter((block) => block.roomSlug === room.slug);
   return eachNight(checkIn, checkOut).reduce((lowest, night) => {
-    const taken = blocks.reduce((sum, block) => (isInBlock(night, block) ? sum + block.unitsTaken : sum), 0);
+    const taken = blocks.reduce((sum, block) => (isInYearlySpan(night, block) ? sum + block.unitsTaken : sum), 0);
     return Math.min(lowest, Math.max(0, room.units - taken));
   }, room.units);
 }
@@ -65,7 +59,8 @@ export function validateSearch(search: Partial<StaySearch>, today: string): Sear
   else if (!Number.isInteger(children) || children < 0 || children > maxChildren)
     errors.guests = `Up to ${maxChildren} children per booking.`;
 
-  if (!Number.isInteger(rooms) || rooms < 1 || rooms > maxRooms) errors.rooms = `Choose between 1 and ${maxRooms} rooms.`;
+  if (!Number.isInteger(rooms) || rooms < 1 || rooms > maxRooms)
+    errors.rooms = `Choose between 1 and ${maxRooms} rooms.`;
   else if (!errors.guests && rooms > adults) errors.rooms = "Each room needs at least one adult.";
 
   return errors;

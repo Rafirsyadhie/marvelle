@@ -170,6 +170,37 @@ export const rooms: Room[] = [
 
 export const roomTypes = [...new Set(rooms.map((room) => room.type))];
 
+/** Price ranges offered as a filter, per night. `max` is not included in the range. */
+export const priceBands = [
+  { id: "under-500", min: 0, max: 500 },
+  { id: "500-1000", min: 500, max: 1000 },
+  { id: "over-1000", min: 1000, max: Infinity },
+];
+
+/** Practical notes shown on every room page. The terms are examples. */
+export const stayNotes = [
+  {
+    id: "arrival",
+    title: "Arrival and departure",
+    text: "Rooms are ready from 15:00 and yours until 12:00 on the last day. If you land early, leave your bags with us and start with the pool.",
+  },
+  {
+    id: "children",
+    title: "Children",
+    text: "Children of every age are welcome and count towards the number of guests. Cots are free. Early dinners and pool fencing can be arranged before you arrive.",
+  },
+  {
+    id: "changes",
+    title: "Changes and cancellation",
+    text: "In this demonstration, a stay can be changed or cancelled without charge up to seven days before arrival. Replace this text with your own terms.",
+  },
+  {
+    id: "rates",
+    title: "What the rate covers",
+    text: "The nightly rate is for the room, not per person, and includes breakfast at Lumbung. Service and government tax are added at the end and shown before you confirm.",
+  },
+];
+
 export function getRoom(slug: string): Room | undefined {
   return rooms.find((room) => room.slug === slug);
 }

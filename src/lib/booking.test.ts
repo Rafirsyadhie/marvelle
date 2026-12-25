@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import { rooms, getRoom } from "@/data/accommodations";
 import { getOffer, offers } from "@/data/offers";
 import { availabilityBlocks } from "@/data/availability";
-import { checkRoom, createReference, searchFromQuery, searchToQuery, unitsAvailable, validateSearch } from "@/lib/booking";
+import {
+  checkRoom,
+  createReference,
+  searchFromQuery,
+  searchToQuery,
+  unitsAvailable,
+  validateSearch,
+} from "@/lib/booking";
 import { eachNight, nightsBetween, todayIso } from "@/lib/dates";
 import { calculatePrice, checkOffer, offerStartingPrice } from "@/lib/pricing";
 import { guestSchema } from "@/lib/validation";
@@ -100,25 +107,61 @@ describe("availability", () => {
 
 describe("pricing", () => {
   it("multiplies rate, nights and rooms, then adds service and tax", () => {
-    const price = calculatePrice({ room: room("garden-suite"), checkIn: "2027-05-01", checkOut: "2027-05-04", rooms: 2 });
-    expect(price).toMatchObject({ nights: 3, roomTotal: 2520, subtotal: 2520, service: 252, tax: 277.2, total: 3049.2 });
+    const price = calculatePrice({
+      room: room("garden-suite"),
+      checkIn: "2027-05-01",
+      checkOut: "2027-05-04",
+      rooms: 2,
+    });
+    expect(price).toMatchObject({
+      nights: 3,
+      roomTotal: 2520,
+      subtotal: 2520,
+      service: 252,
+      tax: 277.2,
+      total: 3049.2,
+    });
   });
 
   it("applies a percentage offer once the minimum stay is met", () => {
     const offer = getOffer("extended-stay")!;
     const base = { room: room("canopy-room"), checkIn: "2027-05-01", rooms: 1, offer };
     expect(calculatePrice({ ...base, checkOut: "2027-05-07" }).discount).toBe(0);
-    expect(calculatePrice({ ...base, checkOut: "2027-05-08" })).toMatchObject({ roomTotal: 2030, discount: 406, subtotal: 1624 });
+    expect(calculatePrice({ ...base, checkOut: "2027-05-08" })).toMatchObject({
+      roomTotal: 2030,
+      discount: 406,
+      subtotal: 1624,
+    });
   });
 
   it("adds a package supplement once per stay", () => {
     const offer = getOffer("romantic-escape")!;
-    const price = calculatePrice({ room: room("garden-suite"), checkIn: "2027-05-01", checkOut: "2027-05-05", rooms: 1, offer });
+    const price = calculatePrice({
+      room: room("garden-suite"),
+      checkIn: "2027-05-01",
+      checkOut: "2027-05-05",
+      rooms: 1,
+      offer,
+    });
     expect(price).toMatchObject({ supplement: 380, subtotal: 2060 });
   });
 
   it("refuses an offer on a room it does not cover", () => {
-    expect(checkOffer(getOffer("honeymoon-package")!, room("canopy-room"), 5).applies).toBe(false);
+    expect(
+      checkOffer(getOffer("honeymoon-package")!, room("canopy-room"), { checkIn: "2027-05-01", checkOut: "2027-05-06" })
+        .applies,
+    ).toBe(false);
+  });
+
+  it("keeps offers to their season", () => {
+    const applies = (slug: string, checkIn: string, checkOut: string) =>
+      checkOffer(getOffer(slug)!, room("private-pool-villa"), { checkIn, checkOut }).applies;
+    expect(applies("tropical-retreat", "2027-02-01", "2027-02-06")).toBe(true);
+    expect(applies("tropical-retreat", "2027-06-01", "2027-06-06")).toBe(false);
+    expect(applies("tropical-retreat", "2026-12-17", "2026-12-21")).toBe(false);
+    expect(applies("tropical-retreat", "2026-12-16", "2026-12-20")).toBe(true);
+    expect(applies("festive-season", "2026-12-28", "2027-01-02")).toBe(true);
+    expect(applies("festive-season", "2027-01-03", "2027-01-08")).toBe(false);
   });
 
   it("always shows lines that add up to the total", () => {
@@ -152,7 +195,14 @@ describe("reference and guest form", () => {
   });
 
   it("validates guest details", () => {
-    const valid = { firstName: "Ana", lastName: "O'Neil", email: "ana@example.com", phone: "+62 812-3456-789", country: "Indonesia", requests: "" };
+    const valid = {
+      firstName: "Ana",
+      lastName: "O'Neil",
+      email: "ana@example.com",
+      phone: "+62 812-3456-789",
+      country: "Indonesia",
+      requests: "",
+    };
     expect(guestSchema.safeParse(valid).success).toBe(true);
     expect(guestSchema.safeParse({ ...valid, email: "ana@" }).success).toBe(false);
     expect(guestSchema.safeParse({ ...valid, phone: "call me" }).success).toBe(false);

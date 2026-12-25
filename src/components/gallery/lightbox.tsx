@@ -4,11 +4,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
-import type { GalleryItem } from "@/types";
+import type { Photo } from "@/types";
 import { Dialog } from "@/components/ui/dialog";
 
 type LightboxProps = {
-  items: GalleryItem[];
+  photos: Photo[];
   /** Position of the open picture, or null when closed. */
   index: number | null;
   onIndexChange: (index: number | null) => void;
@@ -18,10 +18,10 @@ const controlStyle =
   "grid size-12 place-items-center rounded-full border border-ivory/40 text-ivory transition-colors hover:bg-ivory hover:text-charcoal";
 
 /** Full-screen viewer. Arrow keys, Home, End, swipe and buttons move through the pictures; Escape closes. */
-export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
+export function Lightbox({ photos, index, onIndexChange }: LightboxProps) {
   const isOpen = index !== null;
   const [direction, setDirection] = useState(1);
-  const count = items.length;
+  const count = photos.length;
 
   const go = (step: number) => {
     if (index === null || count < 2) return;
@@ -47,8 +47,9 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
     else if (info.offset.x > 70 || info.velocity.x > 500) go(-1);
   };
 
-  const item = index === null ? undefined : items[index];
-  const neighbours = index === null || count < 2 ? [] : [items[(index + 1) % count]!, items[(index - 1 + count) % count]!];
+  const photo = index === null ? undefined : photos[index];
+  const neighbours =
+    index === null || count < 2 ? [] : [photos[(index + 1) % count]!, photos[(index - 1 + count) % count]!];
 
   return (
     <Dialog
@@ -69,9 +70,9 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
 
         <div className="relative min-h-0 flex-1">
           <AnimatePresence initial={false} custom={direction}>
-            {item && (
+            {photo && (
               <motion.div
-                key={item.photo.src}
+                key={photo.src}
                 custom={direction}
                 variants={{
                   enter: (side: number) => ({ opacity: 0, x: side * 60 }),
@@ -90,8 +91,8 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
                 className="absolute inset-x-4 inset-y-0 cursor-grab touch-pan-y active:cursor-grabbing md:inset-x-24"
               >
                 <Image
-                  src={item.photo.src}
-                  alt={item.photo.alt}
+                  src={photo.src}
+                  alt={photo.alt}
                   fill
                   sizes="100vw"
                   quality={80}
@@ -105,18 +106,39 @@ export function Lightbox({ items, index, onIndexChange }: LightboxProps) {
           {/* Keeps the next and previous pictures ready. */}
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-0">
             {neighbours.map((neighbour) => (
-              <Image key={neighbour.photo.src} src={neighbour.photo.src} alt="" fill sizes="100vw" quality={80} loading="eager" className="object-contain" />
+              <Image
+                key={neighbour.src}
+                src={neighbour.src}
+                alt=""
+                fill
+                sizes="100vw"
+                quality={80}
+                loading="eager"
+                className="object-contain"
+              />
             ))}
           </div>
         </div>
 
         <div className="shell flex min-h-24 shrink-0 items-center justify-between gap-6 py-4">
-          <p className="max-w-[60ch] text-[0.9375rem] text-ivory/90">{item?.photo.alt}</p>
+          <p className="max-w-[60ch] text-[0.9375rem] text-ivory/90">{photo?.alt}</p>
           <div className="flex shrink-0 gap-3">
-            <button type="button" aria-label="Previous photograph" onClick={() => go(-1)} disabled={count < 2} className={controlStyle}>
+            <button
+              type="button"
+              aria-label="Previous photograph"
+              onClick={() => go(-1)}
+              disabled={count < 2}
+              className={controlStyle}
+            >
               <ArrowLeft aria-hidden className="size-5" strokeWidth={1.5} />
             </button>
-            <button type="button" aria-label="Next photograph" onClick={() => go(1)} disabled={count < 2} className={controlStyle}>
+            <button
+              type="button"
+              aria-label="Next photograph"
+              onClick={() => go(1)}
+              disabled={count < 2}
+              className={controlStyle}
+            >
               <ArrowRight aria-hidden className="size-5" strokeWidth={1.5} />
             </button>
           </div>

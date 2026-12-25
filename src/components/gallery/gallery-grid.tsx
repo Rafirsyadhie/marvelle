@@ -57,7 +57,7 @@ export function GalleryGrid({ items, categories, limit }: GalleryGridProps) {
           </motion.li>
         ))}
       </ul>
-      <Lightbox items={visible} index={openIndex} onIndexChange={changeIndex} />
+      <Lightbox photos={visible.map((item) => item.photo)} index={openIndex} onIndexChange={changeIndex} />
     </div>
   );
 }

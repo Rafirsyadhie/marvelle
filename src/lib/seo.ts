@@ -3,14 +3,11 @@ import type { Photo } from "@/types";
 import { site } from "@/config/site";
 
 /** Page metadata with matching Open Graph and Twitter tags. */
-export function pageMetadata(input: {
-  title: string;
-  description: string;
-  path: string;
-  image?: Photo;
-}): Metadata {
+export function pageMetadata(input: { title: string; description: string; path: string; image?: Photo }): Metadata {
   const { title, description, path, image } = input;
-  const pictures = image ? [{ url: image.src, alt: image.alt }] : [{ url: "/og.jpg", width: 1200, height: 630, alt: site.name }];
+  const pictures = image
+    ? [{ url: image.src, alt: image.alt }]
+    : [{ url: "/og.jpg", width: 1200, height: 630, alt: site.name }];
   return {
     title,
     description,

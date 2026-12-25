@@ -9,11 +9,20 @@ type FilterChipsProps<Option extends string> = {
   options: readonly Option[];
   value: Option;
   onChange: (option: Option) => void;
+  /** Text for an option, when it differs from its value. */
+  format?: (option: Option) => string;
   className?: string;
 };
 
 /** A row of filter buttons with one line that slides to the active option. Scrolls sideways on phones. */
-export function FilterChips<Option extends string>({ label, options, value, onChange, className }: FilterChipsProps<Option>) {
+export function FilterChips<Option extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  format = (option) => option,
+  className,
+}: FilterChipsProps<Option>) {
   const id = useId();
   return (
     <div role="group" aria-label={label} className={cn("-mx-[clamp(1.25rem,4.4vw,4.5rem)] border-b border-line", className)}>
@@ -29,7 +38,7 @@ export function FilterChips<Option extends string>({ label, options, value, onCh
               option === value ? "text-forest" : "text-taupe-text hover:text-charcoal",
             )}
           >
-            {option}
+            {format(option)}
             {option === value && (
               <motion.span
                 layoutId={id}

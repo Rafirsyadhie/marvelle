@@ -160,6 +160,9 @@ export type Treatment = {
   image: Photo;
 };
 
+/** Month and day, repeating every year. May run over New Year, as in 12-20 to 01-05. */
+export type YearlySpan = { from: string; to: string };
+
 export type Offer = {
   slug: string;
   name: string;
@@ -167,7 +170,12 @@ export type Offer = {
   summary: string;
   description: string;
   inclusions: string[];
+  /** Shown to guests. `season` and `closed` below apply the same dates to the booking demo. */
   validity: string;
+  /** Every night must fall in this part of the year. */
+  season?: YearlySpan;
+  /** No night may fall in this part of the year. */
+  closed?: YearlySpan;
   terms: string[];
   minNights: number;
   /** Taken off the room subtotal, 0 to 1. */

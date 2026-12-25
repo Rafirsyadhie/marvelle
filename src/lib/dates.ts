@@ -45,6 +45,12 @@ export function eachNight(checkIn: string, checkOut: string): string[] {
   return Array.from({ length: nights }, (_, index) => addDaysIso(checkIn, index));
 }
 
+/** Whether a date falls in a span that repeats every year, including spans that run over New Year. */
+export function isInYearlySpan(iso: string, span: { from: string; to: string }): boolean {
+  const day = iso.slice(5);
+  return span.from <= span.to ? day >= span.from && day <= span.to : day >= span.from || day <= span.to;
+}
+
 /** "Fri, 14 Aug 2026" */
 export function formatDay(iso: string): string {
   return format(fromIso(iso), "EEE, d MMM yyyy");

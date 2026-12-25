@@ -58,12 +58,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
     <select
-      className={cn(
-        controlStyle,
-        "min-h-13 appearance-none bg-[length:0.75rem] bg-[position:right_1rem_center] bg-no-repeat pr-10",
-        "bg-[image:url('data:image/svg+xml,%3Csvg_xmlns=%22http://www.w3.org/2000/svg%22_viewBox=%220_0_12_8%22_fill=%22none%22_stroke=%22%23242521%22_stroke-width=%221.4%22%3E%3Cpath_d=%22m1_1.5_5_5_5-5%22/%3E%3C/svg%3E')]",
-        className,
-      )}
+      className={cn(controlStyle, "select-chevron min-h-13 appearance-none pr-10", className)}
       {...props}
     >
       {children}

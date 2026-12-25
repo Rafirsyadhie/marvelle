@@ -23,7 +23,7 @@ export function BackToTop() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="print-hidden fixed right-4 bottom-4 z-30 grid size-12 place-items-center rounded-full border border-line bg-ivory text-forest shadow-panel transition-colors hover:bg-forest hover:text-ivory md:right-8 md:bottom-8"
+          className="print-hidden fixed right-4 bottom-[calc(1rem+var(--bottom-bar,0px))] z-30 grid size-12 place-items-center rounded-full border border-line bg-ivory text-forest shadow-panel transition-colors hover:bg-forest hover:text-ivory md:right-8 md:bottom-8"
         >
           <ArrowUp aria-hidden className="size-5" strokeWidth={1.5} />
         </motion.button>
