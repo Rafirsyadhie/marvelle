@@ -238,12 +238,40 @@
 /* The arrow of a native select, drawn in the text colour. */
 @utility select-chevron {
   background-image:
-    linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%);
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
   background-position:
     right 1.3rem center,
     right 0.95rem center;
   background-size: 0.36rem 0.36rem;
   background-repeat: no-repeat;
+}
+
+/*
+ * Shade behind light text on photographs. At the text both are dark enough for
+ * a contrast of 4.5:1 over a white picture, so any photograph can be used.
+ */
+@utility scrim-top {
+  height: 13rem;
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-charcoal) 72%, transparent) 0,
+    color-mix(in srgb, var(--color-charcoal) 67%, transparent) 4.5rem,
+    color-mix(in srgb, var(--color-charcoal) 28%, transparent) 8.5rem,
+    transparent 100%
+  );
+}
+
+/* Goes on the box that holds the text. --scrim-fade is the free space above it. */
+@utility scrim-bottom {
+  padding-top: var(--scrim-fade);
+  background-image: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-charcoal) 84%, transparent) 0,
+    color-mix(in srgb, var(--color-charcoal) 67%, transparent) calc(100% - var(--scrim-fade)),
+    color-mix(in srgb, var(--color-charcoal) 30%, transparent) calc(100% - var(--scrim-fade) * 0.5),
+    transparent 100%
+  );
 }
 
 @utility no-scrollbar {

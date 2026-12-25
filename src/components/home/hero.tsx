@@ -43,13 +43,9 @@ export function Hero() {
           </picture>
         </HeroBackdrop>
         {/* Shade under the navigation and the headline only. The middle of the picture stays clear. */}
-        <div aria-hidden className="absolute inset-x-0 top-0 h-48 bg-linear-to-b from-charcoal/65 to-transparent" />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 hidden h-[54%] bg-linear-to-t from-charcoal/80 via-charcoal/40 to-transparent md:block"
-        />
+        <div aria-hidden className="scrim-top absolute inset-x-0 top-0" />
 
-        <div className="relative bg-linear-to-t from-charcoal/85 via-charcoal/55 to-transparent pt-24 pb-10 md:bg-none md:pt-32 md:pb-12">
+        <div className="scrim-bottom relative pb-10 [--scrim-fade:7rem] md:pb-12 md:[--scrim-fade:9rem]">
           <div className="shell flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <h1 className="display-hero">
               {title.map((line, index) => (

@@ -53,7 +53,7 @@ export function RoomListItem({ room, priority = false }: { room: Room; priority?
           ))}
         </ul>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 lg:mt-auto lg:pt-6">
-          <ButtonLink href={`/booking?room=${room.slug}`} aria-label={`Book the ${room.name}`}>
+          <ButtonLink href={`/booking?room=${room.slug}`} aria-label={`Book this room: ${room.name}`}>
             Book this room
           </ButtonLink>
           <Link href={href} aria-label={`Explore room: ${room.name}`} className="link-line py-1.5 font-medium">

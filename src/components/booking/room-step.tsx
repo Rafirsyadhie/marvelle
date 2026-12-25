@@ -147,7 +147,7 @@ function RoomResult({ room, availability, search, offer, isSelected, onSelect, o
                   {search.rooms > 1 && `, ${plural(search.rooms, "room")}`}, tax and service included
                 </p>
               </div>
-              <Button onClick={onSelect} className="max-sm:w-full" aria-label={`Select the ${room.name}`}>
+              <Button onClick={onSelect} className="max-sm:w-full" aria-label={`Select room: ${room.name}`}>
                 Select room
               </Button>
             </div>
