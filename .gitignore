@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# local evidence and tooling
+/.evidence/
+/.taste-skill/
+/.impeccable/
+/test-results/
+/playwright-report/
+/.agents/
+/.claude/
+skills-lock.json
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# env files
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
