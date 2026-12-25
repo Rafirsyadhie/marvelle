@@ -13,12 +13,14 @@ type GalleryGridProps = {
   categories: GalleryCategory[];
   /** Show at most this many per category, for a preview. */
   limit?: number;
+  /** "large" shows fewer, bigger columns. */
+  size?: "small" | "large";
 };
 
 type Filter = "All" | GalleryCategory;
 
 /** Masonry of photographs with a category filter and a full-screen viewer. */
-export function GalleryGrid({ items, categories, limit }: GalleryGridProps) {
+export function GalleryGrid({ items, categories, limit, size = "small" }: GalleryGridProps) {
   const [filter, setFilter] = useState<Filter>("All");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const visible = items.filter((item) => filter === "All" || item.category === filter).slice(0, limit);
@@ -30,7 +32,10 @@ export function GalleryGrid({ items, categories, limit }: GalleryGridProps) {
       <p className="sr-only" role="status">
         {visible.length} photographs shown
       </p>
-      <ul key={filter} className="mt-8 columns-2 gap-2.5 md:gap-4 lg:columns-4">
+      <ul
+        key={filter}
+        className={cn("mt-8 columns-2 gap-2.5 md:gap-4", size === "large" ? "lg:columns-3" : "lg:columns-4")}
+      >
         {visible.map((item, index) => (
           <motion.li
             key={item.photo.src}
@@ -51,7 +56,11 @@ export function GalleryGrid({ items, categories, limit }: GalleryGridProps) {
                   item.orientation === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]",
                 )}
               >
-                <Photo photo={item.photo} sizes="(min-width: 1024px) 24vw, 48vw" className="photo-zoom" />
+                <Photo
+                  photo={item.photo}
+                  sizes={size === "large" ? "(min-width: 1024px) 32vw, 48vw" : "(min-width: 1024px) 24vw, 48vw"}
+                  className="photo-zoom"
+                />
               </span>
             </button>
           </motion.li>

@@ -42,7 +42,7 @@ export const gallery: GalleryItem[] = [
   item(images.palmRiver, "Experiences", "portrait"),
   item(images.poolVillaLounge, "Accommodation"),
   item(images.amberBottle, "Wellness", "portrait"),
-  item(images.waveAerial, "Nature"),
+  item(images.waveAerial, "Nature", "portrait"),
   item(images.umbrellaTerrace, "Architecture", "portrait"),
   item(images.oldFashioned, "Dining"),
   item(images.gardenSuiteBath, "Accommodation"),
@@ -57,6 +57,6 @@ export const gallery: GalleryItem[] = [
   item(images.headland, "Nature", "portrait"),
   item(images.breakfast, "Dining"),
   item(images.loungersSea, "Architecture"),
-  item(images.palmCoast, "Nature"),
+  item(images.palmCoast, "Nature", "portrait"),
   item(images.meditationShore, "Wellness"),
 ];
