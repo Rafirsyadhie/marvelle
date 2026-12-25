@@ -7,3 +7,27 @@ export const nearby = [
   { name: "Ubud and the rice terraces", detail: "90 minutes by car", x: 515, y: 288 },
   { name: "Lake Bratan highlands", detail: "Two and a half hours by car", x: 454, y: 141 },
 ];
+
+/** "Getting here" on the contact page. */
+export const arrival = [
+  {
+    id: "transfer",
+    title: "From the airport",
+    text: "A driver waits past customs with your name on a board. The drive takes about forty minutes, longer between five and seven in the evening. Send us your flight number and we will arrange the car.",
+  },
+  {
+    id: "early",
+    title: "Early arrivals and late flights",
+    text: "Rooms are ready from 15:00. Before then you can swim, eat and shower at the pool house, and we will look after your bags. The same goes for the hours after check-out.",
+  },
+  {
+    id: "driving",
+    title: "Driving yourself",
+    text: "There is covered parking by the gate, free for guests. The last two kilometres are narrow and have no street lights, so we suggest arriving before dark the first time.",
+  },
+  {
+    id: "access",
+    title: "Step-free access",
+    text: "The restaurant, the main pool and the Garden Suites can be reached without steps. The paths to the spring and the beach are steep. Tell us what you need and we will plan the route with you.",
+  },
+];

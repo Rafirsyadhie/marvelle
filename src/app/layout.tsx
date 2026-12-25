@@ -4,6 +4,7 @@ import { bodyFont, displayFont } from "@/config/fonts";
 import { site } from "@/config/site";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { StructuredData } from "@/components/layout/structured-data";
 import { SiteFooter } from "@/components/footer/site-footer";
 import "@/styles/globals.css";
 
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <SiteFooter />
+        <StructuredData />
         <BackToTop />
       </body>
     </html>

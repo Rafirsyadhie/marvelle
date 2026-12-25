@@ -1,6 +1,14 @@
 import { images } from "@/data/images";
 
 export const story = {
+  images: {
+    hero: images.poolPalms,
+    concept: images.pavilionPool,
+    architecture: images.jogloPalms,
+    detail: images.linenDetail,
+    land: images.terracesAerial,
+    coast: images.headland,
+  },
   opening:
     "Marvélle began with a barn, a spring and a promise to the family who owned the land: build around what is here.",
   philosophy: [
@@ -17,6 +25,15 @@ export const story = {
   ],
   hospitality: [
     "Most of our team come from the three villages behind the headland. They decide how things are done here, which is why breakfast has no closing time worth the name and why nobody will ever ask whether you enjoyed your experience.",
+  ],
+};
+
+/** The land around the resort. */
+export const setting = {
+  title: "Limestone, then sea",
+  text: [
+    "The Bukit is the driest corner of the island. Frangipani and cactus grow on the plateau, monkeys keep the cliffs, and below them are coves that empty when the day boats leave.",
+    "The resort sits in a fold of the headland, out of the wind, where the spring keeps everything green.",
   ],
 };
 

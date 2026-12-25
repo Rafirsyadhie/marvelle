@@ -19,7 +19,7 @@ export function IslandMap() {
           viewBox="0 0 800 509"
           className="h-auto w-[190%] max-w-none -translate-x-[37%] md:w-full md:translate-x-0"
           role="img"
-          aria-label={`Illustrated map of Bali. ${site.shortName} is on the ${region.split(",")[0]} in the far south, with six places nearby.`}
+          aria-label={`Illustrated map of Bali. ${site.shortName} is on the ${region.split(",")[0]} in the far south, with ${nearby.length} places nearby.`}
         >
           <g className="fill-sand/55 stroke-taupe" strokeWidth="1" strokeLinejoin="round">
             {BALI_PATHS.map((path) => (

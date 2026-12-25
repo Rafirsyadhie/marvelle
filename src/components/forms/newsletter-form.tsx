@@ -4,7 +4,8 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Field, fieldProps, Input } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
-import { submitForm } from "@/lib/forms";
+import { FormError } from "@/components/forms/form-error";
+import { SUBMIT_ERROR, submitForm } from "@/lib/forms";
 import { newsletterSchema, type NewsletterValues } from "@/lib/validation";
 
 export function NewsletterForm() {
@@ -12,10 +13,17 @@ export function NewsletterForm() {
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<NewsletterValues>({ resolver: zodResolver(newsletterSchema), defaultValues: { email: "" } });
 
-  const onSubmit = handleSubmit((values) => submitForm("newsletter", values));
+  const onSubmit = handleSubmit(async (values) => {
+    try {
+      await submitForm("newsletter", values);
+    } catch {
+      setError("root", { message: SUBMIT_ERROR });
+    }
+  });
 
   if (isSubmitSuccessful) {
     return (
@@ -48,6 +56,7 @@ export function NewsletterForm() {
           {isSubmitting ? "Checking" : "Sign up"}
         </Button>
       </div>
+      <FormError message={errors.root?.message} />
       <p className="mt-3 text-sm text-taupe-text">Demo form: nothing is stored or sent.</p>
     </form>
   );

@@ -7,9 +7,10 @@ import { site } from "@/config/site";
 import { Field, fieldProps, Input, Select, Textarea } from "@/components/forms/field";
 import { FormSent } from "@/components/forms/form-sent";
 import { Button } from "@/components/ui/button";
+import { FormError } from "@/components/forms/form-error";
 import { useToday } from "@/hooks/use-today";
 import { formatDay } from "@/lib/dates";
-import { submitForm, type FormName } from "@/lib/forms";
+import { SUBMIT_ERROR, submitForm, type FormName } from "@/lib/forms";
 import { mailto } from "@/lib/utils";
 import { inquirySchema, type InquiryValues } from "@/lib/validation";
 
@@ -34,6 +35,7 @@ export function InquiryForm({ form, subject, choiceLabel, choices, picked, times
     register,
     handleSubmit,
     reset,
+    setError,
     getValues,
     setValue,
     formState: { errors, isSubmitting, isSubmitSuccessful },
@@ -85,7 +87,16 @@ export function InquiryForm({ form, subject, choiceLabel, choices, picked, times
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit((values) => submitForm(form, values))}>
+    <form
+      noValidate
+      onSubmit={handleSubmit(async (values) => {
+        try {
+          await submitForm(form, values);
+        } catch {
+          setError("root", { message: SUBMIT_ERROR });
+        }
+      })}
+    >
       <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
         <Field id={id("name")} label="Name" error={errors.name?.message}>
           <Input autoComplete="name" {...field("name")} {...register("name")} />
@@ -139,6 +150,7 @@ export function InquiryForm({ form, subject, choiceLabel, choices, picked, times
           <Textarea rows={3} {...field("notes")} {...register("notes")} />
         </Field>
       </div>
+      <FormError message={errors.root?.message} />
       <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Checking" : submitLabel}
