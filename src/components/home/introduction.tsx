@@ -25,7 +25,7 @@ export function Introduction() {
         <div className="mt-12 grid items-end gap-x-8 gap-y-10 md:col-span-7 lg:mt-20 lg:grid-cols-7 lg:self-end">
           <Reveal effect="wipe" className="order-2 lg:order-1 lg:col-span-4">
             <Parallax className="aspect-[5/4]" strength={4}>
-              <Photo photo={images.wide} sizes="(min-width: 768px) 32vw, 100vw" />
+              <Photo photo={images.wide} sizes="(min-width: 768px) 46vw, 100vw" />
             </Parallax>
           </Reveal>
           <Reveal className="order-1 lg:order-2 lg:col-span-3" delay={0.1}>

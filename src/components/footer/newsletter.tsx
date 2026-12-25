@@ -7,7 +7,7 @@ export function Newsletter() {
   return (
     <section aria-labelledby="newsletter-title" className="grid bg-cream md:grid-cols-12">
       <Parallax className="aspect-[4/3] md:col-span-5 md:aspect-auto md:min-h-[30rem]">
-        <Photo photo={images.sunsetPalms} sizes="(min-width: 768px) 42vw, 100vw" decorative />
+        <Photo photo={images.sunsetPalms} sizes="(min-width: 768px) 66vw, 100vw" decorative />
       </Parallax>
       <div className="flex items-center px-[clamp(1.25rem,4.4vw,4.5rem)] py-16 md:col-span-7 md:py-20 lg:pl-24">
         <div>

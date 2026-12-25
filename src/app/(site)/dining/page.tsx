@@ -75,7 +75,7 @@ export default function DiningPage() {
               <div className={cn("relative bg-sand", index === 0 ? "aspect-[5/4]" : "aspect-[4/5]")}>
                 <Photo
                   photo={dish.image}
-                  sizes={index === 0 ? "(min-width: 768px) 48vw, 100vw" : "(min-width: 768px) 24vw, 100vw"}
+                  sizes={index === 0 ? "(min-width: 768px) 48vw, 100vw" : "(min-width: 768px) 40vw, 100vw"}
                 />
               </div>
               <h3 className="display-small mt-4">{dish.name}</h3>

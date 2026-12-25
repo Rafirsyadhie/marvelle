@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
  */
 const placements = [
   { cell: "md:col-span-7", ratio: "aspect-[4/3] md:aspect-[7/5]", sizes: "(min-width: 768px) 55vw, 100vw" },
-  { cell: "md:col-span-5 md:mt-28", ratio: "aspect-[4/3] md:aspect-[4/5]", sizes: "(min-width: 768px) 38vw, 100vw" },
-  { cell: "md:col-span-5", ratio: "aspect-[4/3] md:aspect-[4/5]", sizes: "(min-width: 768px) 38vw, 100vw" },
+  { cell: "md:col-span-5 md:mt-28", ratio: "aspect-[4/3] md:aspect-[4/5]", sizes: "(min-width: 768px) 66vw, 100vw" },
+  { cell: "md:col-span-5", ratio: "aspect-[4/3] md:aspect-[4/5]", sizes: "(min-width: 768px) 66vw, 100vw" },
   { cell: "md:col-span-7 md:mt-28", ratio: "aspect-[4/3] md:aspect-[7/5]", sizes: "(min-width: 768px) 55vw, 100vw" },
 ];
 

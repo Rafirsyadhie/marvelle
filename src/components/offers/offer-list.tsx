@@ -21,7 +21,7 @@ const layouts = [
     picture: "lg:order-2 lg:col-span-5 lg:col-start-8",
     ratio: "aspect-[4/3] lg:aspect-[4/5]",
     text: "lg:order-1 lg:col-span-5",
-    sizes: "40vw",
+    sizes: "70vw",
   },
 ];
 

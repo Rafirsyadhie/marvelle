@@ -23,7 +23,7 @@ const placements = [
   {
     cell: "sm:col-span-3 sm:mt-24",
     ratio: "aspect-[4/3] sm:aspect-[3/4]",
-    sizes: "(min-width: 1024px) 24vw, (min-width: 640px) 36vw, 100vw",
+    sizes: "(min-width: 1024px) 38vw, (min-width: 640px) 58vw, 100vw",
   },
   {
     cell: "sm:col-span-4 sm:col-start-2",
@@ -87,7 +87,11 @@ export default function ExperiencesPage() {
                 const alone = group.items.length === 1;
                 return (
                   <Reveal key={experience.slug} className={alone ? "sm:col-span-8" : cell}>
-                    <ExperienceCard experience={experience} ratio={alone ? "aspect-[16/9]" : ratio} sizes={sizes} />
+                    <ExperienceCard
+                      experience={experience}
+                      ratio={alone ? "aspect-[16/9]" : ratio}
+                      sizes={alone ? "(min-width: 1024px) 62vw, 100vw" : sizes}
+                    />
                   </Reveal>
                 );
               })}

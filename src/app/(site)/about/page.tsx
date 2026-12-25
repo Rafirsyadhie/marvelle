@@ -85,7 +85,7 @@ export default function AboutPage() {
             {team.map((person) => (
               <li key={person.name} className="grid grid-cols-[2fr_3fr] items-center gap-x-6 lg:gap-x-8">
                 <div className="relative aspect-square overflow-hidden bg-sand">
-                  <Photo photo={person.image} sizes="(min-width: 768px) 19vw, 38vw" />
+                  <Photo photo={person.image} sizes="(min-width: 768px) 30vw, 58vw" />
                 </div>
                 <div>
                   <h3 className="display-card">{person.name}</h3>

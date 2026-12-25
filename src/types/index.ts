@@ -48,16 +48,7 @@ export type SiteConfig = {
   };
 };
 
-export type ThemeColor =
-  | "ivory"
-  | "cream"
-  | "forest"
-  | "charcoal"
-  | "taupe"
-  | "sand"
-  | "white"
-  | "taupeText"
-  | "alert";
+export type ThemeColor = "ivory" | "cream" | "forest" | "charcoal" | "taupe" | "sand" | "white" | "taupeText" | "alert";
 
 export type NavLink = { label: string; href: string; image?: Photo };
 export type NavItem = { label: string; href: string; image?: Photo; links?: NavLink[] };
@@ -109,13 +100,7 @@ export type Room = {
   featured: boolean;
 };
 
-export type ExperienceCategory =
-  | "Wellness and spa"
-  | "Ocean"
-  | "Culture"
-  | "Nature"
-  | "Private dining"
-  | "Romance";
+export type ExperienceCategory = "Wellness and spa" | "Ocean" | "Culture" | "Nature" | "Private dining" | "Romance";
 
 export type Experience = {
   slug: string;

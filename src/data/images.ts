@@ -13,50 +13,151 @@ const photo = (path: string, alt: string, position?: string): Photo => ({
 
 export const images = {
   // Architecture and grounds
-  poolDusk: photo("architecture/pool-dusk", "Long pool at dusk, lit pavilions and palms mirrored in still green water", "50% 100%"),
+  poolDusk: photo(
+    "architecture/pool-dusk",
+    "Long pool at dusk, lit pavilions and palms mirrored in still green water",
+    "50% 100%",
+  ),
   poolPalms: photo("architecture/pool-palms", "Wide pool at first light, framed by palms, with the sea at the far end"),
-  poolSwimmer: photo("architecture/pool-swimmer", "Guest in a sun hat wading in an infinity pool above the beach", "50% 60%"),
-  pavilionPool: photo("architecture/pavilion-pool", "Shingled timber pavilions beside a turquoise lagoon pool and tropical planting"),
-  deckOcean: photo("architecture/deck-ocean", "Teak loungers on a timber deck facing an infinity pool and the open sea"),
+  poolSwimmer: photo(
+    "architecture/pool-swimmer",
+    "Guest in a sun hat wading in an infinity pool above the beach",
+    "50% 60%",
+  ),
+  pavilionPool: photo(
+    "architecture/pavilion-pool",
+    "Shingled timber pavilions beside a turquoise lagoon pool and tropical planting",
+  ),
+  deckOcean: photo(
+    "architecture/deck-ocean",
+    "Teak loungers on a timber deck facing an infinity pool and the open sea",
+  ),
   deckTree: photo("architecture/deck-tree", "Timber pool deck in the shade of a sea almond tree, ocean beyond"),
-  waterCourt: photo("architecture/water-court", "Shallow water court lined with clay urns and coconut palms, leading to the sea"),
-  umbrellaTerrace: photo("architecture/umbrella-terrace", "Brick and timber guest wing above a terrace of white umbrellas"),
+  waterCourt: photo(
+    "architecture/water-court",
+    "Shallow water court lined with clay urns and coconut palms, leading to the sea",
+  ),
+  umbrellaTerrace: photo(
+    "architecture/umbrella-terrace",
+    "Brick and timber guest wing above a terrace of white umbrellas",
+  ),
   jogloPalms: photo("architecture/joglo-palms", "Red joglo roof between tall coconut palms, reflected in a pool"),
-  lobbyLattice: photo("architecture/lobby-lattice", "Reception desk in front of a carved timber lattice, behind a dark reflecting pool"),
-  loungersSea: photo("architecture/loungers-sea", "Row of loungers with rolled amber towels at the edge of an infinity pool"),
-  thatchPool: photo("architecture/thatch-pool", "Guest floating in a round pool between thatched pavilions, seen from above"),
+  lobbyLattice: photo(
+    "architecture/lobby-lattice",
+    "Reception desk in front of a carved timber lattice, behind a dark reflecting pool",
+  ),
+  loungersSea: photo(
+    "architecture/loungers-sea",
+    "Row of loungers with rolled amber towels at the edge of an infinity pool",
+  ),
+  thatchPool: photo(
+    "architecture/thatch-pool",
+    "Guest floating in a round pool between thatched pavilions, seen from above",
+  ),
 
   // Accommodation
-  gardenSuiteBedroom: photo("accommodation/garden-suite-bedroom", "Teak bedroom with a carved relief above the bed and a planted courtyard outside"),
-  gardenSuiteVeranda: photo("accommodation/garden-suite-veranda", "Timber veranda with two chairs, looking over treetops at sunset"),
-  gardenSuiteBath: photo("accommodation/garden-suite-bath", "Freestanding tub on white pebbles against a rough plaster wall, with a potted palm"),
-  linenDetail: photo("accommodation/linen-detail", "Striped linen and a rust-coloured cushion against an oak headboard"),
-  oceanSuiteDoors: photo("accommodation/ocean-suite-doors", "Lounge with curtained double doors open to a deck and the sea"),
-  oceanSuiteDeck: photo("accommodation/ocean-suite-deck", "Private timber deck with woven chairs above clear turquoise water"),
-  oceanSuiteBed: photo("accommodation/ocean-suite-bed", "Bright bedroom with an ikat bed runner, dark timber headboard and lantern lights"),
-  oceanSuiteBath: photo("accommodation/ocean-suite-bath", "Guest in a deep tub beside full-height windows facing pale boulders"),
-  poolVillaGarden: photo("accommodation/pool-villa-garden", "White garden pavilion beside a private stone pool, surrounded by palms"),
-  poolVillaLounge: photo("accommodation/pool-villa-lounge", "Rattan chair on a polished concrete floor, open to a walled plunge pool and garden"),
-  poolVillaBed: photo("accommodation/pool-villa-bed", "Four-poster bed with muslin drapes, a guest looking out from the balcony"),
-  poolVillaAbove: photo("accommodation/pool-villa-above", "Villa with a curved shingle roof and private pool, seen from above through palms"),
-  residenceSuite: photo("accommodation/residence-suite", "Open-plan primary suite with a low timber bed, lounge area and glass-walled bathroom"),
-  residenceLiving: photo("accommodation/residence-living", "Double-height living room with leather armchairs, a black stone table and an open stair"),
-  residencePool: photo("accommodation/residence-pool", "Long private pool and timber daybeds on a terrace directly above the sea"),
-  residenceBath: photo("accommodation/residence-bath", "White bathroom with a freestanding tub, timber tray and stone basin"),
-  canopyRoomLight: photo("accommodation/canopy-room-light", "Dark timber bedroom with morning light through folding glass doors"),
-  canopyRoomDark: photo("accommodation/canopy-room-dark", "King bed framed by slatted timber screens and brass reading lamps"),
-  courtyardVilla: photo("accommodation/courtyard-villa", "Two-storey white villa wrapped around a tiled pool and timber deck"),
-  courtyardVillaBed: photo("accommodation/courtyard-villa-bed", "Low bed on a reclaimed timber base with white linen in a plaster room"),
-  courtyardVillaLiving: photo("accommodation/courtyard-villa-living", "Woven leather chair and rattan stool on a polished concrete floor by broad steps"),
-  courtyardVillaDining: photo("accommodation/courtyard-villa-dining", "Oak dining table for six beneath a floating timber stair and tall windows"),
+  gardenSuiteBedroom: photo(
+    "accommodation/garden-suite-bedroom",
+    "Teak bedroom with a carved relief above the bed and a planted courtyard outside",
+  ),
+  gardenSuiteVeranda: photo(
+    "accommodation/garden-suite-veranda",
+    "Timber veranda with two chairs, looking over treetops at sunset",
+  ),
+  gardenSuiteBath: photo(
+    "accommodation/garden-suite-bath",
+    "Freestanding tub on white pebbles against a rough plaster wall, with a potted palm",
+  ),
+  linenDetail: photo(
+    "accommodation/linen-detail",
+    "Striped linen and a rust-coloured cushion against an oak headboard",
+  ),
+  oceanSuiteDoors: photo(
+    "accommodation/ocean-suite-doors",
+    "Lounge with curtained double doors open to a deck and the sea",
+  ),
+  oceanSuiteDeck: photo(
+    "accommodation/ocean-suite-deck",
+    "Private timber deck with woven chairs above clear turquoise water",
+  ),
+  oceanSuiteBed: photo(
+    "accommodation/ocean-suite-bed",
+    "Bright bedroom with an ikat bed runner, dark timber headboard and lantern lights",
+  ),
+  oceanSuiteBath: photo(
+    "accommodation/ocean-suite-bath",
+    "Guest in a deep tub beside full-height windows facing pale boulders",
+  ),
+  poolVillaGarden: photo(
+    "accommodation/pool-villa-garden",
+    "White garden pavilion beside a private stone pool, surrounded by palms",
+  ),
+  poolVillaLounge: photo(
+    "accommodation/pool-villa-lounge",
+    "Rattan chair on a polished concrete floor, open to a walled plunge pool and garden",
+  ),
+  poolVillaBed: photo(
+    "accommodation/pool-villa-bed",
+    "Four-poster bed with muslin drapes, a guest looking out from the balcony",
+  ),
+  poolVillaAbove: photo(
+    "accommodation/pool-villa-above",
+    "Villa with a curved shingle roof and private pool, seen from above through palms",
+  ),
+  residenceSuite: photo(
+    "accommodation/residence-suite",
+    "Open-plan primary suite with a low timber bed, lounge area and glass-walled bathroom",
+  ),
+  residenceLiving: photo(
+    "accommodation/residence-living",
+    "Double-height living room with leather armchairs, a black stone table and an open stair",
+  ),
+  residencePool: photo(
+    "accommodation/residence-pool",
+    "Long private pool and timber daybeds on a terrace directly above the sea",
+  ),
+  residenceBath: photo(
+    "accommodation/residence-bath",
+    "White bathroom with a freestanding tub, timber tray and stone basin",
+  ),
+  canopyRoomLight: photo(
+    "accommodation/canopy-room-light",
+    "Dark timber bedroom with morning light through folding glass doors",
+  ),
+  canopyRoomDark: photo(
+    "accommodation/canopy-room-dark",
+    "King bed framed by slatted timber screens and brass reading lamps",
+  ),
+  courtyardVilla: photo(
+    "accommodation/courtyard-villa",
+    "Two-storey white villa wrapped around a tiled pool and timber deck",
+  ),
+  courtyardVillaBed: photo(
+    "accommodation/courtyard-villa-bed",
+    "Low bed on a reclaimed timber base with white linen in a plaster room",
+  ),
+  courtyardVillaLiving: photo(
+    "accommodation/courtyard-villa-living",
+    "Woven leather chair and rattan stool on a polished concrete floor by broad steps",
+  ),
+  courtyardVillaDining: photo(
+    "accommodation/courtyard-villa-dining",
+    "Oak dining table for six beneath a floating timber stair and tall windows",
+  ),
 
   // Dining
-  conservatory: photo("dining/conservatory", "Restaurant tables laid with white cloths under a glass roof, among hanging plants"),
+  conservatory: photo(
+    "dining/conservatory",
+    "Restaurant tables laid with white cloths under a glass roof, among hanging plants",
+  ),
   diningTerrace: photo("dining/terrace", "Open dining terrace by the water at sunset, shaded by a canopy"),
   eveningRoom: photo("dining/evening-room", "Dining room at night, lit by shell-shaped lamps over timber chairs"),
   glassesNight: photo("dining/glasses-night", "Tables set with wine glasses and candles in a dark dining room"),
   salmon: photo("dining/salmon", "Seared fish on greens with diced apple, a glass of red wine behind"),
-  sharingPlates: photo("dining/sharing-plates", "Sharing plates of grilled beef, fried tofu and salad with lime, chilli and cashews"),
+  sharingPlates: photo(
+    "dining/sharing-plates",
+    "Sharing plates of grilled beef, fried tofu and salad with lime, chilli and cashews",
+  ),
   scallop: photo("dining/scallop", "Seared scallop on diced melon and cucumber, served on a timber board"),
   ceviche: photo("dining/ceviche", "Cured reef fish with sweet potato, corn and shaved onion on a white plate"),
   crispFish: photo("dining/crisp-fish", "Crisp-skinned fish fillet over herbed rice with a carrot sauce"),
@@ -76,12 +177,18 @@ export const images = {
   figs: photo("dining/figs", "Platter of figs, cheese, olives and eggs on a slate table"),
 
   // Wellness
-  flowerRitual: photo("wellness/flower-ritual", "Head massage seen from above, beside a bowl of frangipani on patterned tiles"),
+  flowerRitual: photo(
+    "wellness/flower-ritual",
+    "Head massage seen from above, beside a bowl of frangipani on patterned tiles",
+  ),
   oilPour: photo("wellness/oil-pour", "Therapist warming massage oil in her palm before a treatment for two"),
   oilHands: photo("wellness/oil-hands", "Drops of oil falling from a small amber bottle into an open hand", "70% 50%"),
   hotStone: photo("wellness/hot-stone", "Warm basalt stones laid along the back during a massage"),
   blending: photo("wellness/blending", "Hands testing a blended oil beside a candle and orchids on dark timber"),
-  amberBottle: photo("wellness/amber-bottle", "Amber dropper bottle on a turned timber stand, palm shadows on the wall"),
+  amberBottle: photo(
+    "wellness/amber-bottle",
+    "Amber dropper bottle on a turned timber stand, palm shadows on the wall",
+  ),
   candlesBrush: photo("wellness/candles-brush", "Body brush, candles and incense on a slice of pale timber"),
   facialHands: photo("wellness/facial-hands", "Therapist massaging the forehead of a guest wearing a towel wrap"),
   headMassage: photo("wellness/head-massage", "Guest lying back during a facial massage in a pale treatment room"),
@@ -102,7 +209,10 @@ export const images = {
   swing: photo("experiences/swing", "Guest on a long swing above a valley of palms"),
   seaTemple: photo("experiences/sea-temple", "Sea temple on a rock at low tide, the sun setting behind it"),
   lakeTemple: photo("experiences/lake-temple", "Tiered temple tower mirrored in a mountain lake"),
-  gatePink: photo("experiences/gate-pink", "Visitor standing between the halves of a split temple gate, volcano behind"),
+  gatePink: photo(
+    "experiences/gate-pink",
+    "Visitor standing between the halves of a split temple gate, volcano behind",
+  ),
   gateHandara: photo("experiences/gate-handara", "Carved split gate opening on a forested mountain valley"),
   cliffCove: photo("experiences/cliff-cove", "Hidden white-sand cove below limestone cliffs and palms"),
   volcanoDawn: photo("experiences/volcano-dawn", "Volcano above a misty valley before sunrise"),

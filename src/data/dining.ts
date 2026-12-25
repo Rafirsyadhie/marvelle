@@ -107,7 +107,8 @@ export const menu: MenuCategory[] = [
         name: "Tiger prawns in base genep",
         description: "Coconut milk, coriander, steamed rice",
         price: 34,
-        detail: "Base genep is the complete Balinese spice paste: turmeric, galangal, candlenut, chilli and eleven more.",
+        detail:
+          "Base genep is the complete Balinese spice paste: turmeric, galangal, candlenut, chilli and eleven more.",
         tags: ["Contains nuts", "Spicy"],
       },
       {
