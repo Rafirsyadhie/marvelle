@@ -16,14 +16,17 @@ const item = (
   orientation: GalleryItem["orientation"] = "landscape",
 ): GalleryItem => ({ photo, category, orientation });
 
-/** Order matters: the first eight appear on the homepage. */
+/**
+ * Order matters: the first eight appear on the homepage, where each pair of
+ * one landscape and one portrait fills a column.
+ */
 export const gallery: GalleryItem[] = [
   item(images.waterCourt, "Architecture"),
   item(images.poolSwimmer, "Architecture", "portrait"),
   item(images.yogaValley, "Wellness", "portrait"),
   item(images.bay, "Nature"),
-  item(images.conservatory, "Dining", "portrait"),
   item(images.oceanSuiteDeck, "Accommodation"),
+  item(images.conservatory, "Dining", "portrait"),
   item(images.gatePink, "Experiences", "portrait"),
   item(images.kayak, "Experiences"),
   item(images.pavilionPool, "Architecture"),

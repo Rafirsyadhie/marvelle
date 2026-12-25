@@ -1,14 +1,30 @@
-import { Emblem, Logo } from "@/components/brand/logo";
-import { site } from "@/config/site";
+import type { Metadata } from "next";
+import { DiningPreview } from "@/components/home/dining-preview";
+import { ExperienceSwitcher } from "@/components/home/experience-switcher";
+import { FeaturedStays } from "@/components/home/featured-stays";
+import { GalleryPreview } from "@/components/home/gallery-preview";
+import { Hero } from "@/components/home/hero";
+import { Introduction } from "@/components/home/introduction";
+import { LocationSection } from "@/components/home/location-section";
+import { OffersPreview } from "@/components/home/offers-preview";
+import { Testimonials } from "@/components/home/testimonials";
+import { WellnessPreview } from "@/components/home/wellness-preview";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function HomePage() {
   return (
-    <main className="grid min-h-svh place-items-center text-forest">
-      <div className="text-center">
-        <Emblem className="mx-auto h-16" />
-        <Logo className="mx-auto mt-6 h-12" />
-        <h1 className="display-card mt-8">{site.tagline}</h1>
-      </div>
-    </main>
+    <>
+      <Hero />
+      <Introduction />
+      <FeaturedStays />
+      <ExperienceSwitcher />
+      <DiningPreview />
+      <WellnessPreview />
+      <OffersPreview />
+      <GalleryPreview />
+      <Testimonials />
+      <LocationSection />
+    </>
   );
 }
