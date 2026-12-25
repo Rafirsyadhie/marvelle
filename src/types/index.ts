@@ -35,7 +35,7 @@ export type SiteConfig = {
     timezone: string;
     timezoneLabel: string;
     directionsUrl: string;
-    mapPin: { x: number; y: number };
+    mapPin: { x: number; y: number } | null;
   };
   commerce: { currency: string; locale: string; taxRate: number; serviceRate: number };
   booking: {

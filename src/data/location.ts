@@ -1,3 +1,14 @@
+import { images } from "@/data/images";
+
+/** Texts around the map on the homepage and the contact page. */
+export const locationCopy = {
+  title: "The far south, where the road ends at the sea",
+  text: "The Bukit is the dry limestone foot of Bali: cliffs, small coves and the island's clearest evenings.",
+  arrivalText: "The Bukit hangs from the south of the island like a drop.",
+  /** Shown instead of the drawn map when `site.location.mapPin` is null. */
+  image: images.palmCoast,
+};
+
 /** Nearby places. Map coordinates are in the 800 by 509 space of the drawn map. */
 export const nearby = [
   { name: "Uluwatu cliff temple", detail: "15 minutes by car", x: 402, y: 494 },

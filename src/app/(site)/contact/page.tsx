@@ -5,7 +5,7 @@ import { buttonClass } from "@/components/ui/button";
 import { IslandMap } from "@/components/ui/island-map";
 import { site } from "@/config/site";
 import { images } from "@/data/images";
-import { arrival } from "@/data/location";
+import { arrival, locationCopy } from "@/data/location";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -95,7 +95,7 @@ export default function ContactPage() {
                 Getting here
               </h2>
               <p className="mt-4 max-w-[38ch]">
-                The Bukit hangs from the south of the island like a drop.
+                {locationCopy.arrivalText}
                 {site.isDemo && " The resort is fictional, so its pin and the driving times are approximate."}
               </p>
             </div>

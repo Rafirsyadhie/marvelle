@@ -83,7 +83,10 @@ export const site: SiteConfig = {
     timezone: "Asia/Makassar",
     timezoneLabel: "Bali time (GMT+8)",
     directionsUrl: "https://www.google.com/maps/search/?api=1&query=Bukit+Peninsula+Bali+Indonesia",
-    /** Pin position on the illustrated map, in its 800 by 509 coordinate space. */
+    /**
+     * Pin position on the drawn map of Bali, in its 800 by 509 coordinate space.
+     * Set it to null outside Bali: a photograph takes the place of the map.
+     */
     mapPin: { x: 417, y: 486 },
   },
 
